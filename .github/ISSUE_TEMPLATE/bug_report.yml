@@ -1,0 +1,41 @@
+name: Informe de error
+description: Describe un comportamiento que no coincide con lo esperado.
+title: "[BUG] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por informar del problema. Describe pasos concretos para que otra persona pueda reproducirlo.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Descripción
+      description: ¿Qué ocurre y qué esperabas que ocurriera?
+      placeholder: Al hacer ..., ocurre ...; esperaba ...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Pasos para reproducir
+      description: Enumera los pasos desde que se inicia el juego.
+      placeholder: |
+        1. Iniciar una partida
+        2. ...
+        3. Observar ...
+    validations:
+      required: true
+  - type: input
+    id: godot-version
+    attributes:
+      label: Versión de Godot
+      placeholder: 4.8.stable
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencias y mensajes de error
+      description: Adjunta una captura o pega los errores relevantes del depurador.
+    validations:
+      required: false

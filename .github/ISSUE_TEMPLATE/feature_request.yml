@@ -1,0 +1,36 @@
+name: Propuesta de mejora
+description: Propón una mecánica, ajuste o mejora de experiencia.
+title: "[PROPUESTA] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Explica el valor para el jugador y el alcance mínimo de la propuesta.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Necesidad o problema
+      description: ¿Qué experiencia quieres mejorar?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Propuesta
+      description: Describe el comportamiento que propones.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      description: ¿Cómo sabremos que la mejora está terminada?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas o referencias
+      description: Añade opciones consideradas, bocetos o ejemplos si ayudan.
+    validations:
+      required: false
