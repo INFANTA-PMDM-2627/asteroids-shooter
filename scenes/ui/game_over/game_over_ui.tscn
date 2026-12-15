@@ -1,0 +1,62 @@
+[gd_scene load_steps=6 format=3 uid="uid://8o0sauw5socc"]
+
+[ext_resource type="LabelSettings" uid="uid://g4rpmdnirsf" path="res://resources/zyzol_orange_70.tres" id="1_7ohbx"]
+[ext_resource type="Script" path="res://scenes/ui/game_over/game_over_ui.gd" id="1_36eyi"]
+[ext_resource type="LabelSettings" uid="uid://c7h7b3i6lkilt" path="res://resources/zyzol_white_28.tres" id="2_fk0jb"]
+[ext_resource type="FontFile" uid="uid://cpidrqs36gqk0" path="res://assets/fonts/Zyzol.otf" id="3_m1g3a"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_84367"]
+font = ExtResource("3_m1g3a")
+font_color = Color(1, 0.423529, 0.376471, 0.745098)
+outline_color = Color(0, 0, 0, 1)
+
+[node name="GameOverUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_36eyi")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="GameOverLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "GAME OVER"
+label_settings = ExtResource("1_7ohbx")
+
+[node name="PressSpaceLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Press space to restart"
+label_settings = ExtResource("2_fk0jb")
+horizontal_alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Your score: 1000"
+label_settings = SubResource("LabelSettings_84367")
+horizontal_alignment = 1

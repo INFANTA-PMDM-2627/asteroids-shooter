@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8c1rtjp104gy"]
+
+[ext_resource type="Script" path="res://scenes/spawners/power_up_spawner.gd" id="1_w5o0x"]
+[ext_resource type="PackedScene" uid="uid://c5cfnha3t7bb5" path="res://scenes/power_up/power_up.tscn" id="2_dl612"]
+
+[node name="PowerUpSpawner" type="Node2D"]
+script = ExtResource("1_w5o0x")
+power_up_scene = ExtResource("2_dl612")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

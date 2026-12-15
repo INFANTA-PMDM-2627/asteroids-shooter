@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://g4rpmdnirsf"]
+
+[ext_resource type="FontFile" uid="uid://cpidrqs36gqk0" path="res://assets/fonts/Zyzol.otf" id="1_s8iei"]
+
+[resource]
+font = ExtResource("1_s8iei")
+font_size = 70
+font_color = Color(1, 0.423529, 0.376471, 1)
+outline_size = 10

@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://c3uotvb4t55sk"]
+
+[ext_resource type="Script" path="res://scenes/asteroids/asteroid.gd" id="1_vjfs0"]
+[ext_resource type="Texture2D" uid="uid://d1gnvpg4jv2k4" path="res://assets/sprites/rock-big.png" id="1_x2766"]
+[ext_resource type="PackedScene" uid="uid://b8hu1r18beqgw" path="res://scenes/explosion/explosion.tscn" id="2_3trrk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hnm5f"]
+radius = 78.0577
+
+[node name="BigAsteroid" type="Area2D" groups=["asteroids"]]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_vjfs0")
+min_speed = 300.0
+max_speed = 400.0
+min_rotation_speed = -180.0
+max_rotation_speed = 180.0
+points = 5
+explosion_scene = ExtResource("2_3trrk")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_x2766")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_hnm5f")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

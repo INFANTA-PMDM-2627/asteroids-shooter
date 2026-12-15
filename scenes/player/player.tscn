@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://bu8bro3hqqrfr"]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_2347w"]
+[ext_resource type="Texture2D" uid="uid://cgycwb844k62m" path="res://assets/sprites/ship.png" id="2_uwuaj"]
+[ext_resource type="PackedScene" uid="uid://dydhu1lx320yp" path="res://scenes/laser/laser.tscn" id="2_vbvc0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4vtwm"]
+radius = 34.0
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 1
+script = ExtResource("1_2347w")
+laser_scene = ExtResource("2_vbvc0")
+speed = 450.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5708
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_uwuaj")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-28, -48, 39, 0, -27, 49)
+
+[node name="DetectionArea" type="Area2D" parent="." groups=["player"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(-10, 0)
+shape = SubResource("CircleShape2D_4vtwm")
+
+[connection signal="area_entered" from="DetectionArea" to="." method="_on_detection_area_area_entered"]

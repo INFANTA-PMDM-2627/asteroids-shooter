@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b35y86ds1w0ib"]
+
+[ext_resource type="Script" path="res://scenes/spawners/asteroid_spawner.gd" id="1_bs2er"]
+[ext_resource type="PackedScene" uid="uid://c3uotvb4t55sk" path="res://scenes/asteroids/big_asteroid.tscn" id="2_fkvyd"]
+
+[node name="AsteroidSpawner" type="Marker2D"]
+position = Vector2(1320, 329)
+script = ExtResource("1_bs2er")
+asteroids = Array[PackedScene]([ExtResource("2_fkvyd")])
+min_y = 70.0
+max_y = 585.0
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://dsrsba0i1etnm"]
+
+[ext_resource type="Script" path="res://scenes/asteroids/asteroid.gd" id="1_k8pqi"]
+[ext_resource type="Texture2D" uid="uid://cyq3illub2va7" path="res://assets/sprites/rock-medium.png" id="1_v5svt"]
+[ext_resource type="PackedScene" uid="uid://b8hu1r18beqgw" path="res://scenes/explosion/explosion.tscn" id="2_do1ex"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hjgks"]
+radius = 47.0
+height = 124.193
+
+[node name="MediumAsteroid" type="Area2D" groups=["asteroids"]]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_k8pqi")
+min_speed = 250.0
+max_speed = 350.0
+min_rotation_speed = -180.0
+max_rotation_speed = 180.0
+points = 10
+explosion_scene = ExtResource("2_do1ex")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_v5svt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.8326
+shape = SubResource("CapsuleShape2D_hjgks")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
